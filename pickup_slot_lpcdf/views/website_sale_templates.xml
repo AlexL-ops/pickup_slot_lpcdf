@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Ajout du sélecteur de créneau sur la page checkout -->
+    <template id="pickup_slot_checkout" inherit_id="website_sale.checkout">
+        <xpath expr="//div[hasclass('o_website_sale_checkout')]" position="before">
+            <div class="lpcdf_pickup_slot_section container mb-4" id="pickup_slot_section">
+                <div class="card shadow-sm">
+                    <div class="card-header" style="background-color: #E75480;">
+                        <h4 class="mb-0 text-white">
+                            🕐 Choisissez votre créneau de retrait en magasin
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">
+                            <i class="fa fa-info-circle"/> Sélectionnez le jour et l'heure à laquelle vous souhaitez venir chercher votre commande.<br/>
+                            <small>⚠️ Délai minimum de 2h entre votre commande et le retrait. Maximum 10 commandes par créneau.</small>
+                        </p>
+
+                        <!-- Message de chargement -->
+                        <div id="lpcdf_loading" class="text-center py-3">
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Chargement des créneaux disponibles...</p>
+                        </div>
+
+                        <!-- Conteneur des créneaux -->
+                        <div id="lpcdf_slots_container" style="display:none;">
+
+                            <!-- Sélection du jour -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">📅 Choisissez un jour :</label>
+                                <div id="lpcdf_days_list" class="d-flex flex-wrap gap-2">
+                                    <!-- Jours générés par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Sélection de l'heure -->
+                            <div class="mb-3" id="lpcdf_hours_section" style="display:none;">
+                                <label class="form-label fw-bold">🕐 Choisissez un horaire :</label>
+                                <div id="lpcdf_hours_list" class="d-flex flex-wrap gap-2">
+                                    <!-- Heures générées par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Confirmation du créneau choisi -->
+                            <div id="lpcdf_selected_slot" class="alert alert-success mt-3" style="display:none;">
+                                <strong>✅ Créneau sélectionné :</strong>
+                                <span id="lpcdf_selected_slot_text"></span>
+                            </div>
+
+                            <!-- Erreur -->
+                            <div id="lpcdf_error" class="alert alert-danger mt-3" style="display:none;">
+                                <strong>⚠️</strong> <span id="lpcdf_error_text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Aucun créneau disponible -->
+                        <div id="lpcdf_no_slots" class="alert alert-warning" style="display:none;">
+                            <strong>😕 Aucun créneau disponible</strong> pour le moment.<br/>
+                            Contactez-nous au <strong>📞 votre numéro</strong> pour organiser votre retrait.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Affichage du créneau sur la page de confirmation de commande -->
+    <template id="pickup_slot_confirmation" inherit_id="website_sale.confirmation">
+        <xpath expr="//div[hasclass('o_website_sale_tx_status')]" position="before">
+            <t t-if="order.pickup_slot_id">
+                <div class="alert alert-success mb-4">
+                    <h5>🕐 Votre créneau de retrait</h5>
+                    <p class="mb-0">
+                        Vous avez choisi de venir récupérer votre commande le :<br/>
+                        <strong><t t-esc="order.pickup_slot_id.name"/></strong>
+                    </p>
+                    <hr/>
+                    <p class="mb-0 text-muted">
+                        <small>📍 Le Petit Coin de France — Votre adresse magasin</small>
+                    </p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Affichage du créneau dans l'email de confirmation -->
+    <template id="pickup_slot_mail" inherit_id="sale.mail_template_data_notification_email_sale_order">
+        <xpath expr="//t[@t-call='account.mail_template_base']" position="inside">
+            <t t-if="object.pickup_slot_id">
+                <div style="margin: 20px 0; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #E75480; border-radius: 4px;">
+                    <h3 style="color: #E75480; margin: 0 0 10px 0;">🕐 Créneau de retrait en magasin</h3>
+                    <p style="margin: 0; font-size: 16px;">
+                        Vous avez choisi de venir récupérer votre commande le :<br/>
+                        <strong><t t-esc="object.pickup_slot_id.name"/></strong>
+                    </p>
+                    <p style="margin: 10px 0 0 0; color: #666; font-size: 14px;">
+                        ⚠️ Rappel : Les prix et poids indiqués sont donnés à titre indicatif et peuvent varier selon le poids exact des produits préparés en magasin.
+                    </p>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

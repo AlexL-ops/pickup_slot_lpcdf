@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pickup_slot_user,pickup.slot user,model_pickup_slot,,1,0,0,0
+access_pickup_slot_admin,pickup.slot admin,model_pickup_slot,base.group_system,1,1,1,1
+access_pickup_slot_sale,pickup.slot sale,model_pickup_slot,sales_team.group_sale_manager,1,1,1,1

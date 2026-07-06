@@ -1,0 +1,115 @@
+/* ============================================
+   Le Petit Coin de France - Créneaux de Retrait
+   ============================================ */
+
+#pickup_slot_section .card {
+    border: 2px solid #E75480;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#pickup_slot_section .card-header {
+    background-color: #E75480 !important;
+    padding: 15px 20px;
+}
+
+#pickup_slot_section .card-header h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Boutons des jours */
+.lpcdf-day-btn {
+    border-radius: 20px !important;
+    padding: 8px 18px !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    border-color: #E75480 !important;
+    color: #E75480 !important;
+}
+
+.lpcdf-day-btn:hover {
+    background-color: #E75480 !important;
+    color: white !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(231, 84, 128, 0.3);
+}
+
+.lpcdf-day-btn.active,
+.lpcdf-day-btn.btn-danger {
+    background-color: #E75480 !important;
+    color: white !important;
+    border-color: #E75480 !important;
+}
+
+/* Boutons des heures */
+.lpcdf-hour-btn {
+    border-radius: 10px !important;
+    padding: 10px 15px !important;
+    min-width: 90px;
+    text-align: center;
+    transition: all 0.2s ease;
+    border-color: #aaa !important;
+}
+
+.lpcdf-hour-btn:hover:not(:disabled) {
+    background-color: #E75480 !important;
+    border-color: #E75480 !important;
+    color: white !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(231, 84, 128, 0.3);
+}
+
+.lpcdf-hour-btn.active,
+.lpcdf-hour-btn.btn-danger {
+    background-color: #E75480 !important;
+    border-color: #E75480 !important;
+    color: white !important;
+}
+
+.lpcdf-hour-btn .slot-time {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.lpcdf-hour-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Alert confirmation */
+#lpcdf_selected_slot {
+    background-color: #d4edda;
+    border-color: #28a745;
+    border-radius: 8px;
+}
+
+/* Alert erreur */
+#lpcdf_error {
+    border-radius: 8px;
+}
+
+/* Spinner */
+#lpcdf_loading .spinner-border {
+    color: #E75480 !important;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* Responsive mobile */
+@media (max-width: 576px) {
+    .lpcdf-day-btn {
+        font-size: 0.8rem;
+        padding: 6px 12px !important;
+    }
+
+    .lpcdf-hour-btn {
+        min-width: 75px;
+        padding: 8px 10px !important;
+    }
+
+    #pickup_slot_section .card-header h4 {
+        font-size: 0.95rem;
+    }
+}
